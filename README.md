@@ -1,6 +1,6 @@
 # RaishartLandscape
 
-Redesign concept for [raishartlandscape.com](https://raishartlandscape.com).
+Redesign concept for Raishart Landscape Group.
 
 - `index.html` – Homepage
 - `lawn-mowing.html` – Lawn Mowing service page
