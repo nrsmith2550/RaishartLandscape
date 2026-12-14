@@ -1,0 +1,231 @@
+:root{
+  --navy:#0c1a33;
+  --navy-2:#132647;
+  --blue:#2457c5;
+  --grass:#5fae3c;
+  --grass-dark:#3f8a24;
+  --cream:#f6f4ee;
+  --ink:#1d2433;
+  --muted:#5b6477;
+  --line:#e3e1d8;
+  --radius:14px;
+  --display:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --body:"Source Sans 3", system-ui, -apple-system, Segoe UI, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:1rem}
+
+/* ---------- Utility bar ---------- */
+.topbar{background:var(--navy);color:#c9d3e6;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem 0;flex-wrap:wrap}
+.topbar .group{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+.topbar a:hover{color:#fff}
+.topbar svg{width:15px;height:15px;vertical-align:-2px;margin-right:.4rem;fill:var(--grass)}
+.fb{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);transition:background .2s}
+.fb:hover{background:var(--blue)}
+.fb svg{margin:0;fill:#fff;width:14px;height:14px}
+
+/* ---------- Header ---------- */
+header.site{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 1px 0 var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:1rem}
+.brand img{height:78px;width:auto}
+.brand p{font-size:13.5px;line-height:1.35;color:var(--muted);border-left:2px solid var(--line);padding-left:1rem}
+.brand p strong{display:block;color:var(--navy);font-weight:700;font-size:14.5px}
+nav.main ul{list-style:none;display:flex;gap:.25rem;align-items:center}
+nav.main > ul > li{position:relative}
+nav.main a, nav.main button.sub{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);padding:.55rem .85rem;border-radius:8px;display:inline-flex;align-items:center;gap:.3rem;background:none;border:0;cursor:pointer}
+nav.main a:hover, nav.main button.sub:hover{background:var(--cream)}
+nav.main a.active{color:var(--grass-dark)}
+nav.main .cta{background:var(--grass);color:#fff;margin-left:.5rem}
+nav.main .cta:hover{background:var(--grass-dark)}
+.dropdown{position:absolute;top:100%;left:0;background:#fff;border-radius:12px;box-shadow:0 18px 40px rgba(12,26,51,.16);padding:.5rem;min-width:280px;display:none;flex-direction:column!important;align-items:stretch!important}
+.has-sub:hover .dropdown,.has-sub:focus-within .dropdown{display:flex}
+.dropdown a{font-family:var(--body);text-transform:none;letter-spacing:0;font-weight:600;font-size:15.5px;display:block;padding:.6rem .85rem}
+.chev{width:12px;height:12px;fill:currentColor}
+.burger{display:none;background:var(--navy);border:0;border-radius:8px;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:#fff;margin:4px auto}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:560px;display:flex;align-items:flex-end;color:#fff;
+  background:url("https://raishartlandscape.com/wp-content/uploads/2026/03/mowing-banner-1.jpg") center 60%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,26,51,.15) 0%,rgba(12,26,51,.35) 45%,rgba(12,26,51,.92) 100%)}
+.hero .wrap{position:relative;padding:0 0 4.5rem}
+.tagline{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(22px,2.6vw,30px);color:#e7f3df;margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
+.tagline::before{content:"";width:42px;height:2px;background:var(--grass)}
+.hero h1{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:.01em;font-size:clamp(42px,6.2vw,84px);max-width:16ch}
+.hero h1 span{display:block;font-size:.42em;letter-spacing:.08em;font-weight:600;color:#cfe0c4;margin-top:.9rem;line-height:1.25;max-width:34ch}
+
+/* ---------- Content ---------- */
+.content{padding:6rem 0}
+.content .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4.5rem;align-items:start}
+.eyebrow{font-family:var(--display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--grass-dark);font-size:15px}
+.block{padding:2.2rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:1.2rem}
+.block:first-child{border-top:0;padding-top:0}
+.num{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--grass)}
+.block h4{font-family:var(--display);font-weight:800;font-size:clamp(28px,2.8vw,36px);line-height:1.05;color:var(--navy);text-transform:uppercase;margin-bottom:.8rem;letter-spacing:.01em}
+.block p{color:#3a4254}
+.block p + p{margin-top:1rem}
+.btn{display:inline-flex;align-items:center;gap:.7rem;background:var(--navy);color:#fff;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.1em;text-transform:uppercase;padding:1rem 1.6rem;border-radius:10px;transition:transform .2s, background .2s;margin-top:1.6rem}
+.btn:hover{background:var(--blue);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn.green{background:var(--grass)}
+.btn.green:hover{background:var(--grass-dark)}
+
+.gallery{position:sticky;top:130px;display:grid;gap:1.2rem}
+.gallery figure{border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 50px -20px rgba(12,26,51,.45);background:#dfe3d6}
+.gallery img{width:100%;height:auto;transition:transform .6s ease}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery figure:nth-child(2){width:82%;margin-left:auto;margin-top:-3.5rem;border:6px solid var(--cream)}
+
+/* ---------- Contact band ---------- */
+.band{background:var(--navy);color:#fff;padding:4.5rem 0;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(95,174,60,.35),transparent 70%)}
+.band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;position:relative;z-index:1}
+.band .item{display:flex;gap:1rem;align-items:flex-start}
+.band .ico{flex:0 0 52px;height:52px;border-radius:12px;background:rgba(255,255,255,.07);display:grid;place-items:center}
+.band .ico svg{width:22px;height:22px;fill:var(--grass)}
+.band small{display:block;font-family:var(--display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8fa0bf;font-size:14px}
+.band .val{font-weight:600;font-size:18px;line-height:1.4}
+.band a.val:hover{color:var(--grass)}
+
+/* ---------- Footer ---------- */
+footer{background:#08132a;color:#aab6cc;padding:4rem 0 0;font-size:15.5px}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3rem;padding-bottom:3rem}
+footer h5{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:1rem}
+footer p{margin:.15rem 0}
+footer ul{list-style:none}
+footer li{margin:.35rem 0}
+footer a:hover{color:var(--grass)}
+footer .social{display:flex;flex-direction:column;gap:1.2rem;align-items:flex-start}
+footer .review img{max-width:220px;border-radius:8px;background:#fff}
+footer .copy{border-top:1px solid rgba(255,255,255,.08);padding:1.4rem 0;font-size:14px;color:#7d8aa3;text-align:center}
+footer .copy h1{display:inline;font:inherit;color:#c9d3e6}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1020px){
+  .brand p{display:none}
+  .burger{display:block}
+  nav.main{position:absolute;top:100%;left:0;right:0;background:#fff;box-shadow:0 20px 30px rgba(12,26,51,.12);display:none;padding:1rem 4%}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;align-items:stretch}
+  nav.main .cta{margin:.5rem 0 0;justify-content:center}
+  .dropdown{position:static;display:flex;box-shadow:none;padding:0 0 0 1rem;min-width:0}
+  .content .wrap{grid-template-columns:1fr;gap:3rem}
+  .gallery{position:static}
+  .band .wrap{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .topbar .addr{display:none}
+  .brand img{height:62px}
+  .hero{min-height:470px}
+  .content{padding:4rem 0}
+  .block{grid-template-columns:1fr;gap:.4rem}
+  .num{font-size:34px}
+  footer .cols{grid-template-columns:1fr}
+}
+
+/* =========================================================
+   Homepage
+   ========================================================= */
+.hero.home{min-height:640px;align-items:center;
+  background-image:url("https://raishartlandscape.com/wp-content/uploads/2026/03/Raisharts-Grass-Pros-Plus-Homepage-Hero-1.jpg");background-position:center}
+.hero.home::before{background:linear-gradient(90deg,rgba(12,26,51,.94) 0%,rgba(12,26,51,.78) 42%,rgba(12,26,51,.15) 78%)}
+.hero.home .wrap{padding:5rem 0}
+.hero.home h1{font-size:clamp(44px,6vw,80px);max-width:12ch}
+.hero.home .lead{font-size:clamp(17px,1.5vw,20px);max-width:52ch;color:#dce4f2;margin:1.4rem 0 1rem}
+.hero.home .area{font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cfe0c4;font-size:18px;display:flex;align-items:center;gap:.6rem}
+.hero.home .area svg{width:18px;height:18px;fill:var(--grass)}
+.hero.home .actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.6rem}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.5)}
+.btn.ghost:hover{background:#fff;color:var(--navy)}
+
+.section{padding:6rem 0}
+.section-head{max-width:640px;margin-bottom:3rem}
+.section-head h3,.h-display{font-family:var(--display);font-weight:800;font-size:clamp(34px,4vw,52px);line-height:1;text-transform:uppercase;color:var(--navy);margin:.4rem 0 1rem}
+
+/* Service cards */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 20px 40px -28px rgba(12,26,51,.4);transition:transform .25s, box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -24px rgba(12,26,51,.45)}
+.card .ph{aspect-ratio:4/3;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.05)}
+.card .body{padding:1.6rem 1.6rem 1.8rem;display:flex;flex-direction:column;flex:1}
+.card h5{font-family:var(--display);font-weight:800;font-size:28px;text-transform:uppercase;color:var(--navy);line-height:1.05;margin-bottom:.6rem}
+.card p{color:var(--muted);flex:1}
+.more{font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grass-dark);margin-top:1.2rem;font-size:17px}
+.card:hover .more{color:var(--blue)}
+
+/* Detail band */
+.detail{background:var(--navy) url("https://raishartlandscape.com/wp-content/uploads/2026/03/dark_leaves-3.png") center/cover;position:relative;color:#fff;text-align:center;padding:6rem 0}
+.detail::before{content:"";position:absolute;inset:0;background:rgba(12,26,51,.72)}
+.detail .wrap{position:relative;max-width:820px}
+.detail h5{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.1;margin-bottom:1rem}
+.detail p{font-size:clamp(18px,1.6vw,21px);color:#d3dbea}
+
+/* About + estimate */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:start}
+.about p{color:#3a4254}
+.about h3{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.2vw,42px);line-height:1;text-transform:uppercase;color:var(--navy);margin:0 0 1rem}
+.about h3 + p{margin-bottom:2.4rem}
+.ticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1.4rem;margin:1rem 0 1.4rem}
+.ticks li{position:relative;padding-left:1.8rem;font-weight:600;color:var(--navy)}
+.ticks li::before{content:"";position:absolute;left:0;top:.35em;width:1.05rem;height:1.05rem;border-radius:50%;background:var(--grass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/70% no-repeat}
+
+.estimate{background:#fff;border-radius:18px;padding:2.2rem;box-shadow:0 30px 60px -30px rgba(12,26,51,.45);position:sticky;top:130px;border-top:6px solid var(--grass)}
+.estimate h3{margin-bottom:1.4rem}
+.field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:1rem}
+.field label{font-size:14px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between}
+.field label .count{font-weight:500;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink);transition:border-color .2s, background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--grass);background:#fff}
+.field textarea{resize:vertical;min-height:110px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.estimate .btn{width:100%;justify-content:center;margin-top:.4rem;border:0;cursor:pointer}
+.form-note{display:none;margin-top:1rem;padding:.9rem 1rem;border-radius:10px;background:#eaf5e3;color:var(--grass-dark);font-weight:600}
+
+/* Investment + commitment */
+.invest{background:#fff}
+.invest .grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.invest p{color:#3a4254}
+.commit{list-style:none;margin:1.2rem 0 1.4rem;display:grid;gap:.7rem}
+.commit li{background:var(--cream);border-radius:10px;padding:.85rem 1.1rem;font-weight:600;color:var(--navy);border-left:4px solid var(--grass)}
+
+/* Award */
+.award .wrap{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center;background:var(--navy);color:#fff;border-radius:22px;padding:3rem 3.5rem;position:relative;overflow:hidden}
+.award .wrap::after{content:"";position:absolute;right:-80px;bottom:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(95,174,60,.35),transparent 70%)}
+.award img{width:200px;height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.award h3{font-family:var(--display);font-weight:800;font-size:clamp(32px,3.8vw,50px);line-height:1;text-transform:uppercase}
+.award p{color:#cfe0c4;font-family:var(--display);font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-top:.8rem}
+
+/* Why choose us */
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem}
+.why .w{background:#fff;border-radius:var(--radius);padding:1.8rem 1.4rem;box-shadow:0 1px 0 var(--line)}
+.why .ic{width:48px;height:48px;border-radius:12px;background:#eaf5e3;display:grid;place-items:center;margin-bottom:1rem}
+.why .ic svg{width:24px;height:24px;fill:var(--grass-dark)}
+.why h5{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;color:var(--navy);line-height:1.1;margin-bottom:.5rem}
+.why p{color:var(--muted);font-size:15.5px}
+
+@media (max-width:1020px){
+  .services{grid-template-columns:1fr 1fr}
+  .about,.invest .grid{grid-template-columns:1fr;gap:3rem}
+  .estimate{position:static}
+  .why{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .section{padding:4rem 0}
+  .services,.why,.ticks,.row2{grid-template-columns:1fr}
+  .hero.home{min-height:560px}
+  .hero.home::before{background:linear-gradient(180deg,rgba(12,26,51,.6),rgba(12,26,51,.92))}
+  .award .wrap{grid-template-columns:1fr;text-align:center;padding:2.4rem 1.6rem}
+  .award img{margin:0 auto;width:160px}
+}
